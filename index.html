@@ -24,6 +24,9 @@ label{display:block;font-size:13px;color:var(--cz);margin:14px 0 0;font-weight:6
 input,select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--bd);border-radius:9px;background:#fff;color:var(--grafite)}
 textarea{min-height:90px;resize:vertical}
 button{font:inherit;cursor:pointer}
+.senha{position:relative}
+.senha input{padding-right:48px}
+.olho{position:absolute;right:4px;top:50%;transform:translateY(-50%);margin-top:2px;background:none;border:0;font-size:18px;padding:6px 8px;line-height:1;color:var(--cz)}
 .pri{display:block;width:100%;background:var(--azul);color:#fff;border:0;border-radius:10px;padding:13px;font-size:16px;font-weight:600;margin-top:18px}
 .sec{background:#fff;color:var(--azul);border:1px solid var(--azul);border-radius:10px;padding:9px 14px;font-weight:600}
 .lnk{text-align:center;margin:14px 0 0;font-size:14px}
@@ -90,6 +93,18 @@ function fmt(v,hora){if(!v)return'';const d=new Date(v);if(isNaN(d))return Strin
 function stTag(s){return`<span class="st st-${esc(String(s).replace(/\s+/g,'-'))}">${esc(s)}</span>`;}
 function carregando(m){if(m){$('#loadTxt').textContent=m;$('#load').classList.add('on');}else $('#load').classList.remove('on');}
 
+/* Campo de senha com botão de mostrar/ocultar */
+function campoSenha(id,extra){
+  return`<div class="senha"><input id="${id}" type="password" ${extra||''}><button type="button" class="olho" aria-label="Mostrar senha" onclick="olho(event,this)">👁</button></div>`;
+}
+function olho(ev,b){
+  ev.preventDefault();
+  const i=b.previousElementSibling,ver=i.type==='password';
+  i.type=ver?'text':'password';
+  b.textContent=ver?'🙈':'👁';
+  b.setAttribute('aria-label',ver?'Ocultar senha':'Mostrar senha');
+}
+
 /* ===================== SERVIDOR ===================== */
 async function chamar(acao,dados,msg){
   carregando(msg||'Carregando...');
@@ -119,7 +134,7 @@ function telaLogin(modo){
   if(MODO==='entrar'){
     h=`<h2>Entrar</h2><div class="muted">Abra e acompanhe os chamados de manutenção do seu condomínio.</div>${aviso}
       <label>Usuário ou e-mail<input id="u" autocomplete="username" autocapitalize="none" autocorrect="off"></label>
-      <label>Senha<input id="s" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')entrar()"></label>
+      <label>Senha${campoSenha('s',`autocomplete="current-password" onkeydown="if(event.key==='Enter')entrar()"`)}</label>
       <button class="pri" onclick="entrar()">Entrar</button>
       <p class="lnk"><a href="#" onclick="AVISO='';telaLogin('ativar');return false">Primeiro acesso ou já tenho um código</a></p>
       <p class="lnk"><a href="#" onclick="AVISO='';telaLogin('esqueci');return false">Esqueci a senha</a></p>`;
@@ -132,8 +147,8 @@ function telaLogin(modo){
     h=`<h2>Criar senha</h2><div class="muted">Use o código de 6 números que você recebeu da Provolt.</div>${aviso}
       <label>Usuário ou e-mail<input id="u" autocapitalize="none" autocorrect="off"></label>
       <label>Código de acesso<input id="c" inputmode="numeric" maxlength="6"></label>
-      <label>Nova senha (mínimo 6 caracteres)<input id="s" type="password" autocomplete="new-password"></label>
-      <label>Repita a nova senha<input id="s2" type="password" autocomplete="new-password"></label>
+      <label>Nova senha (mínimo 6 caracteres)${campoSenha('s','autocomplete="new-password"')}</label>
+      <label>Repita a nova senha${campoSenha('s2','autocomplete="new-password"')}</label>
       <button class="pri" onclick="ativar()">Criar senha e entrar</button>
       <p class="lnk"><a href="#" onclick="AVISO='';telaLogin('entrar');return false">Voltar para o login</a></p>`;
   }
