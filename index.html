@@ -1,1 +1,269 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Provolt – Portal do cliente</title></head><body style="font-family:sans-serif;padding:40px">Portal do cliente Provolt – em breve.</body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provolt – Portal do cliente</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 30'%3E%3Cpolygon points='14,1.5 26,8.2 14,14.9 2,8.2' fill='%23F5A623'/%3E%3Cpolygon points='2,10.3 13,16.5 13,29 2,22.8' fill='%234B8BBE'/%3E%3Cpolygon points='15,16.5 26,10.3 26,22.8 15,29' fill='%2312A4A0'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--grafite:#14202B;--azul:#0A3D62;--ambar:#F5A623;--verde:#12A4A0;--cz:#5f6b7a;--bd:#dde3ea;--fundo:#f4f6f8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--fundo);color:var(--grafite);font-size:15px}
+header{background:var(--grafite);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px}
+header .marca{font-family:Montserrat,Arial,sans-serif;font-weight:800;letter-spacing:1px;font-size:18px;line-height:1}
+header .sub{font-size:11px;color:#b8c2cc;letter-spacing:.5px;margin-top:3px}
+header .usu{margin-left:auto;text-align:right;font-size:12px;color:#d7dde3}
+header .usu button{margin-top:4px;background:transparent;border:1px solid #5f6b7a;color:#fff;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:16px}
+.caixa{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:14px}
+h2{font-family:Montserrat,Arial,sans-serif;font-size:19px;margin:0 0 6px;color:var(--azul)}
+.muted{color:var(--cz);font-size:13px}
+label{display:block;font-size:13px;color:var(--cz);margin:14px 0 0;font-weight:600}
+input,select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--bd);border-radius:9px;background:#fff;color:var(--grafite)}
+textarea{min-height:90px;resize:vertical}
+button{font:inherit;cursor:pointer}
+.pri{display:block;width:100%;background:var(--azul);color:#fff;border:0;border-radius:10px;padding:13px;font-size:16px;font-weight:600;margin-top:18px}
+.sec{background:#fff;color:var(--azul);border:1px solid var(--azul);border-radius:10px;padding:9px 14px;font-weight:600}
+.lnk{text-align:center;margin:14px 0 0;font-size:14px}
+a{color:var(--azul)}
+.emerg{background:#fdecea;border:1px solid #f5c2bd;color:#8e1c1c;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+.emerg b{display:block;margin-bottom:4px}
+.emerg .bts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.emerg .bts a{background:#c62828;color:#fff;text-decoration:none;border-radius:8px;padding:7px 12px;font-weight:600;font-size:13px}
+.emerg .bts a.wa{background:#1f9d55}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.novo{background:var(--ambar);color:var(--grafite);border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:15px}
+.cham{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.cham:hover{border-color:var(--azul)}
+.cham .l1{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.cham .tit{font-weight:600}
+.st{display:inline-block;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.st-Recebido{background:#e8edf3;color:#3d4f63}.st-Agendado{background:#e3f2fd;color:var(--azul)}
+.st-Em-atendimento{background:#fff3e0;color:#b85c00}.st-Em-conferência{background:#e0f4f3;color:#0b7a77}
+.st-Concluído{background:#e6f4ea;color:#1e7b34}.st-Cancelado{background:#eee;color:#777}
+.imp{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-top:8px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:400;color:var(--grafite)}
+.imp input{width:auto;margin:3px 0 0}
+.imp.on{border-color:var(--azul);background:#f2f7fb}
+.prev{max-width:100%;max-height:220px;border-radius:10px;margin-top:8px;display:block}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
+.fotos figure{margin:0}.fotos img{width:100%;border-radius:8px;border:1px solid var(--bd)}
+.fotos figcaption{font-size:11px;color:var(--cz)}
+.lin{display:flex;gap:6px;margin:5px 0;font-size:14px}.lin span:first-child{color:var(--cz);min-width:110px}
+.ok{background:#e6f4ea;color:#1e7b34;border-radius:10px;padding:12px;margin:10px 0}
+.erro{background:#fdecea;color:#8e1c1c;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+#load{position:fixed;inset:0;background:rgba(20,32,43,.35);display:none;align-items:center;justify-content:center;z-index:9}
+#load.on{display:flex}#load div{background:#fff;border-radius:12px;padding:14px 20px;font-weight:600}
+.vazio{text-align:center;color:var(--cz);padding:24px 0}
+footer{text-align:center;color:var(--cz);font-size:12px;padding:10px 0 24px}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 28 30" width="30" height="32" aria-hidden="true">
+    <polygon points="14,1.5 26,8.2 14,14.9 2,8.2" fill="#F5A623"/>
+    <polygon points="2,10.3 13,16.5 13,29 2,22.8" fill="#4B8BBE"/>
+    <polygon points="15,16.5 26,10.3 26,22.8 15,29" fill="#12A4A0"/>
+  </svg>
+  <div><div class="marca">PROVOLT</div><div class="sub" id="sub">PORTAL DO CLIENTE</div></div>
+  <div class="usu" id="usu"></div>
+</header>
+<main id="app"><div class="vazio">Carregando...</div></main>
+<footer>Provolt · Elétrica • Hidráulica • Civil · <a href="https://www.provoltbr.com" target="_blank">provoltbr.com</a></footer>
+<div id="load"><div id="loadTxt">Carregando...</div></div>
+
+<script>
+/* ===================== CONFIGURAÇÃO ===================== */
+const API='https://script.google.com/macros/s/AKfycbzx8C1NvS5tZsN8GbqOTqYz9fZClsnOSMruJznnDf8rHSQqyoJTWu4tb7v9O41xgTVh/exec';
+const TEL='(85) 99952-8676', TEL_LINK='tel:+5585999528676', WA_LINK='https://wa.me/5585999528676';
+const CHAVE='provolt_portal';
+
+/* ===================== ESTADO ===================== */
+let TOKEN='',D=null,MODO='entrar',AVISO='',FOTO='',IMPACTO='';
+try{TOKEN=localStorage.getItem(CHAVE)||'';}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function gravar(t){TOKEN=t||'';try{if(t)localStorage.setItem(CHAVE,t);else localStorage.removeItem(CHAVE);}catch(e){}}
+function fmt(v,hora){if(!v)return'';const d=new Date(v);if(isNaN(d))return String(v);
+  return d.toLocaleDateString('pt-BR')+(hora!==false?' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'');}
+function stTag(s){return`<span class="st st-${esc(String(s).replace(/\s+/g,'-'))}">${esc(s)}</span>`;}
+function carregando(m){if(m){$('#loadTxt').textContent=m;$('#load').classList.add('on');}else $('#load').classList.remove('on');}
+
+/* ===================== SERVIDOR ===================== */
+async function chamar(acao,dados,msg){
+  carregando(msg||'Carregando...');
+  try{
+    let r;
+    try{r=await fetch(API,{method:'POST',body:JSON.stringify({acao,token:TOKEN,dados:dados||{}})});}
+    catch(e){throw new Error('Sem conexão com o servidor. Verifique a internet e tente de novo.');}
+    const j=await r.json();
+    if(!j.ok){
+      if(j.sessao&&acao!=='entrar'&&acao!=='ativar'){gravar('');D=null;AVISO=j.erro;telaLogin('entrar');}
+      throw new Error(j.erro||'Erro no servidor.');
+    }
+    return j.r;
+  }finally{carregando(false);}
+}
+function erro(e){alert(String((e&&e.message)||e));}
+
+/* ===================== LOGIN ===================== */
+function cabecalho(){
+  $('#usu').innerHTML=D?`${esc(D.nome)}<br><button onclick="sair()">Sair</button>`:'';
+  $('#sub').textContent=D&&D.contrato?'PORTAL DO CLIENTE · '+D.contrato.toUpperCase():'PORTAL DO CLIENTE';
+}
+function telaLogin(modo){
+  MODO=modo||'entrar';D=null;cabecalho();
+  const aviso=AVISO?`<div class="erro">${esc(AVISO)}</div>`:'';
+  let h='';
+  if(MODO==='entrar'){
+    h=`<h2>Entrar</h2><div class="muted">Abra e acompanhe os chamados de manutenção do seu condomínio.</div>${aviso}
+      <label>Usuário ou e-mail<input id="u" autocomplete="username" autocapitalize="none" autocorrect="off"></label>
+      <label>Senha<input id="s" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')entrar()"></label>
+      <button class="pri" onclick="entrar()">Entrar</button>
+      <p class="lnk"><a href="#" onclick="AVISO='';telaLogin('ativar');return false">Primeiro acesso ou já tenho um código</a></p>
+      <p class="lnk"><a href="#" onclick="AVISO='';telaLogin('esqueci');return false">Esqueci a senha</a></p>`;
+  }else if(MODO==='esqueci'){
+    h=`<h2>Esqueci a senha</h2><div class="muted">Enviamos um código para o e-mail cadastrado.</div>${aviso}
+      <label>Usuário ou e-mail<input id="u" autocapitalize="none" autocorrect="off"></label>
+      <button class="pri" onclick="esqueci()">Enviar código</button>
+      <p class="lnk"><a href="#" onclick="AVISO='';telaLogin('ativar');return false">Já tenho o código</a> · <a href="#" onclick="AVISO='';telaLogin('entrar');return false">Voltar</a></p>`;
+  }else{
+    h=`<h2>Criar senha</h2><div class="muted">Use o código de 6 números que você recebeu da Provolt.</div>${aviso}
+      <label>Usuário ou e-mail<input id="u" autocapitalize="none" autocorrect="off"></label>
+      <label>Código de acesso<input id="c" inputmode="numeric" maxlength="6"></label>
+      <label>Nova senha (mínimo 6 caracteres)<input id="s" type="password" autocomplete="new-password"></label>
+      <label>Repita a nova senha<input id="s2" type="password" autocomplete="new-password"></label>
+      <button class="pri" onclick="ativar()">Criar senha e entrar</button>
+      <p class="lnk"><a href="#" onclick="AVISO='';telaLogin('entrar');return false">Voltar para o login</a></p>`;
+  }
+  $('#app').innerHTML=`<div class="caixa" style="max-width:440px;margin:24px auto">${h}</div>`;
+}
+async function entrar(){
+  const u=$('#u').value.trim(),s=$('#s').value;
+  if(!u||!s)return alert('Informe usuário e senha.');
+  try{const r=await chamar('entrar',{usuario:u,senha:s},'Entrando...');gravar(r.token);AVISO='';inicio();}catch(e){erro(e);}
+}
+async function ativar(){
+  const u=$('#u').value.trim(),c=$('#c').value.trim(),s=$('#s').value,s2=$('#s2').value;
+  if(!u||!c||!s)return alert('Preencha usuário, código e senha.');
+  if(s.length<6)return alert('A senha precisa ter pelo menos 6 caracteres.');
+  if(s!==s2)return alert('As senhas não são iguais.');
+  try{const r=await chamar('ativar',{usuario:u,codigo:c,senha:s},'Criando senha...');gravar(r.token);AVISO='';inicio();}catch(e){erro(e);}
+}
+async function esqueci(){
+  const u=$('#u').value.trim();if(!u)return alert('Informe o usuário ou o e-mail.');
+  try{const r=await chamar('esqueci',{usuario:u},'Enviando...');alert(r.mensagem);telaLogin('ativar');$('#u').value=u;}catch(e){erro(e);}
+}
+async function sair(){
+  if(!confirm('Sair do portal?'))return;
+  const t=TOKEN;gravar('');D=null;
+  try{fetch(API,{method:'POST',body:JSON.stringify({acao:'sair',token:t})});}catch(e){}
+  telaLogin('entrar');
+}
+
+/* ===================== INÍCIO: MEUS CHAMADOS ===================== */
+function emergencia(){
+  return`<div class="emerg"><b>🚨 Emergência? Risco a pessoas, fogo, choque elétrico ou alagamento</b>
+    Ligue ou chame a Provolt agora, além de abrir o chamado: <b>${TEL}</b>
+    <div class="bts"><a href="${TEL_LINK}">📞 Ligar</a><a class="wa" href="${WA_LINK}" target="_blank">💬 WhatsApp</a></div></div>`;
+}
+async function inicio(){
+  if(!TOKEN)return telaLogin('entrar');
+  try{D=await chamar('inicio',{},'Carregando...');}catch(e){if(!TOKEN)return;return $('#app').innerHTML=`<div class="erro">${esc(e.message)}</div><button class="sec" onclick="inicio()">Tentar de novo</button>`;}
+  telaInicio();
+}
+function telaInicio(){
+  cabecalho();
+  const l=D.chamados||[];
+  const lista=l.length?l.map(c=>`<div class="cham" onclick="detalhe('${esc(c.id)}')">
+      <div class="l1"><div class="tit">${esc(c.titulo)}</div>${stTag(c.status)}</div>
+      <div class="muted">${esc(c.id)} · aberto em ${esc(fmt(c.aberto))}${c.tecnico&&!c.concluido?' · técnico: '+esc(c.tecnico):''}${!c.concluido&&c.prazo&&c.status!=='Cancelado'?' · prazo: '+esc(fmt(c.prazo)):''}</div></div>`).join('')
+    :'<div class="vazio">Você ainda não abriu chamados.</div>';
+  $('#app').innerHTML=`${emergencia()}
+    <div class="topo"><h2 style="margin:0">Meus chamados</h2><button class="novo" onclick="telaNovo()">+ Abrir chamado</button></div>
+    ${lista}
+    <p class="lnk"><a href="#" onclick="inicio();return false">↻ Atualizar</a></p>`;
+}
+
+/* ===================== ABRIR CHAMADO ===================== */
+function telaNovo(){
+  FOTO='';IMPACTO='';
+  const locais=(D.locais||[]).map(l=>`<option value="${esc(l.id)}">${esc(l.nome)}</option>`).join('');
+  const imps=[['Não','Não está parando nada','Ex.: lâmpada queimada num corredor, pequeno reparo.'],
+    ['Atrapalha','Atrapalha, mas está funcionando','Ex.: vazamento pequeno, portão lento, tomada sem energia.'],
+    ['Parou','Parou ou tem risco','Ex.: bomba parada, falta de energia numa área, fio exposto.']];
+  $('#app').innerHTML=`${emergencia()}<div class="caixa">
+    <h2>Abrir chamado</h2><div class="muted">A equipe da Provolt é avisada na hora.</div>
+    <label>Onde? (local)<select id="loc" onchange="filtrarAtivos()"><option value="">Escolha o local</option>${locais}</select></label>
+    <label>Equipamento (se souber)<select id="atv"><option value="">— não sei / não se aplica —</option></select></label>
+    <label>O que aconteceu? (uma frase)<input id="tit" maxlength="150" placeholder="Ex.: Vazamento na torneira do banheiro masculino"></label>
+    <label>Detalhes (opcional)<textarea id="desc" placeholder="Desde quando, o que você percebeu, como chegar..."></textarea></label>
+    <label>Isso está parando alguma coisa?</label>
+    ${imps.map(i=>`<label class="imp" id="imp-${i[0]}" onclick="marcarImp('${i[0]}')"><input type="radio" name="imp" value="${i[0]}"><div><b>${i[1]}</b><div class="muted">${i[2]}</div></div></label>`).join('')}
+    <label>Foto (opcional, ajuda muito)<input type="file" id="foto" accept="image/*" onchange="lerFoto(this)"></label>
+    <div id="prevFoto"></div>
+    <button class="pri" onclick="enviarChamado()">Enviar chamado</button>
+    <p class="lnk"><a href="#" onclick="telaInicio();return false">Cancelar</a></p></div>`;
+  filtrarAtivos();
+}
+function filtrarAtivos(){
+  const loc=$('#loc').value;
+  const l=(D.ativos||[]).filter(a=>!loc||a.id_local===loc);
+  $('#atv').innerHTML='<option value="">— não sei / não se aplica —</option>'+l.map(a=>`<option value="${esc(a.id)}">${esc(a.codigo)} – ${esc(a.nome)}</option>`).join('');
+}
+function marcarImp(v){
+  IMPACTO=v;
+  document.querySelectorAll('.imp').forEach(x=>x.classList.remove('on'));
+  const el=$('#imp-'+v);if(el){el.classList.add('on');el.querySelector('input').checked=true;}
+}
+function lerFoto(inp){
+  const f=inp.files&&inp.files[0];FOTO='';$('#prevFoto').innerHTML='';
+  if(!f)return;
+  const img=new Image();
+  img.onload=()=>{
+    const m=1280;let w=img.width,h=img.height;
+    if(w>m||h>m){const k=m/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);}
+    const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+    const url=c.toDataURL('image/jpeg',0.8);FOTO=url.split(',')[1];
+    $('#prevFoto').innerHTML=`<img class="prev" src="${url}"><a href="#" onclick="FOTO='';$('#foto').value='';$('#prevFoto').innerHTML='';return false">remover foto</a>`;
+  };
+  img.onerror=()=>alert('Não consegui ler essa imagem. Tente outra foto.');
+  img.src=URL.createObjectURL(f);
+}
+async function enviarChamado(){
+  const d={id_local:$('#loc').value,id_ativo:$('#atv').value,titulo:$('#tit').value.trim(),descricao:$('#desc').value.trim(),impacto:IMPACTO,base64:FOTO};
+  if(!d.id_local)return alert('Escolha o local.');
+  if(!d.titulo)return alert('Descreva em uma frase o que aconteceu.');
+  if(!d.impacto)return alert('Responda se isso está parando alguma coisa.');
+  try{
+    const r=await chamar('abrir',d,'Enviando chamado...');
+    $('#app').innerHTML=`<div class="caixa"><h2>Chamado enviado</h2>
+      <div class="ok">Seu chamado <b>${esc(r.id_os)}</b> foi registrado e a equipe da Provolt já foi avisada.</div>
+      <div class="muted">Acompanhe a situação em "Meus chamados".</div>
+      <button class="pri" onclick="inicio()">Voltar para meus chamados</button></div>`;
+  }catch(e){erro(e);}
+}
+
+/* ===================== DETALHE ===================== */
+async function detalhe(id){
+  let c;
+  try{c=await chamar('chamado',{id},'Abrindo chamado...');}catch(e){return erro(e);}
+  const lin=(r,v)=>v?`<div class="lin"><span>${r}</span><b>${esc(v)}</b></div>`:'';
+  const fotos=(c.fotos||[]).length?`<label>Fotos</label><div class="fotos">${c.fotos.map(f=>`<figure><img src="${f.img}"><figcaption>${esc(f.momento)}${f.legenda?' – '+esc(f.legenda):''}</figcaption></figure>`).join('')}</div>`:'';
+  $('#app').innerHTML=`<div class="caixa">
+    <div class="l1" style="display:flex;justify-content:space-between;gap:8px"><h2>${esc(c.titulo)}</h2>${stTag(c.status)}</div>
+    ${lin('Chamado',c.id)}${lin('Aberto em',fmt(c.aberto))}${lin('Local',c.local)}${lin('Equipamento',c.equipamento)}
+    ${lin('Está parando algo?',c.impacto)}${!c.concluido&&c.status!=='Cancelado'?lin('Prazo',fmt(c.prazo)):''}${lin('Técnico',c.tecnico)}
+    ${c.descricao?`<label>Detalhes</label><div style="white-space:pre-wrap">${esc(c.descricao)}</div>`:''}
+    ${c.concluido?`<label>Serviço realizado</label><div style="white-space:pre-wrap">${esc(c.servico||'—')}</div>${lin('Concluído em',fmt(c.fim))}`:''}
+    ${fotos}
+    <button class="pri" onclick="telaInicio()">Voltar</button></div>`;
+}
+
+/* ===================== ABERTURA ===================== */
+if(API.indexOf('http')!==0){$('#app').innerHTML='<div class="erro">Portal não configurado: falta o link do sistema (const API).</div>';}
+else if(TOKEN)inicio();else telaLogin('entrar');
+</script>
+</body>
+</html>
